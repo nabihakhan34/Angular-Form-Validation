@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <section class="container">
+    <div class="row justify-content-center">
+      <div class="col-6">
+        <h1 style="text-align: center;">{{title}}</h1>
+        <form [formGroup]="myform" (ngSubmit)="onSubmit()">
+          <input type="text" placeholder="Enter your name" class="form-control mb-2" name="name"
+          required formControlName="name"
+            [ngClass]="{
+           'is-invalid':myform.get('name')?.invalid && myform.get('name')?.touched
+          }">
+          <div class="invalid-feedback">
+            Name must be in atleast 3 letters
+          </div>
+        
+          <input type="email" placeholder="Enter your email" class="form-control mb-2" name="email"
+               required formControlName="email"
+            [ngClass]="{
+           'is-invalid':myform.get('email')?.invalid && myform.get('email')?.touched
+          }">
+          <div class="invalid-feedback">
+            Email must be in proper format
+          </div>
+          <input type="password" placeholder="Enter your password" class="form-control mb-2" name="password"
+               required formControlName="password"
+            [ngClass]="{
+           'is-invalid':myform.get('password')?.invalid && myform.get('password')?.touched
+          }">
+          <div class="invalid-feedback">
+            Password must be in atleast 8 characters
+          </div>
+          <button type="submit" class=" btn btn-primary w-100" [disabled]="myform.invalid" >Submit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
